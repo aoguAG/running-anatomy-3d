@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跑步肌肉骨骼生物力学可视化 · Sub_01 平地 4 m/s</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title">
+      <h1>跑步肌肉骨骼生物力学可视化</h1>
+      <span class="sub" id="datasetInfo">加载中…</span>
+    </div>
+    <div class="headline-metrics">
+      <button id="btnPanels" title="隐藏/显示左右面板">隐藏面板</button>
+      <div class="hm"><label>步态周期</label><b id="hmCycle">–</b></div>
+      <div class="hm"><label>周期数</label><b id="hmN">–</b></div>
+      <div class="hm"><label>当前相位</label><b id="hmPhase">–</b></div>
+    </div>
+  </header>
+
+  <aside id="left">
+    <section>
+      <h2>视图</h2>
+      <div class="btn-row" id="viewBtns">
+        <button data-view="side">侧视（右）</button>
+        <button data-view="sideL">侧视（左）</button>
+        <button data-view="front">正视</button>
+        <button data-view="back">后视</button>
+        <button data-view="top">俯视</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>肌肉着色指标</h2>
+      <select id="metricSel"></select>
+      <div class="legend">
+        <canvas id="legendCanvas" width="260" height="14"></canvas>
+        <div class="legend-labels"><span id="legMin">–</span><span id="legMid"></span><span id="legMax">–</span></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="chkHideInactive"> 仅显示当前阶段主要发力肌肉</label>
+      <label class="chk"><input type="checkbox" id="chkShowJoints"> 显示关节中心</label>
+      <label class="chk"><input type="checkbox" id="chkUpper" checked> 显示上肢与躯干肌肉<span class="hint">（Hamner 2010 仿真，另一位受试者）</span></label>
+      <label class="slider">骨骼不透明度 <input type="range" id="boneOpacity" min="0.05" max="1" step="0.05" value="1"></label>
+    </section>
+
+    <section>
+      <h2>当前阶段主要发力肌肉 <span class="hint" id="phaseName"></span></h2>
+      <div id="phaseList" class="phase-list"></div>
+    </section>
+
+    <section class="grow">
+      <h2>肌肉列表 <span class="hint">点击选中 · 勾选显示/隐藏</span></h2>
+      <input type="search" id="muscleSearch" placeholder="搜索肌肉（中文 / 英文 / 分组）">
+      <div class="btn-row small">
+        <button id="btnShowAll">全部显示</button>
+        <button id="btnHideAll">全部隐藏</button>
+        <button id="btnShowRight">仅右腿</button>
+        <button id="btnShowLeft">仅左腿</button>
+      </div>
+      <div id="muscleList" class="muscle-list"></div>
+    </section>
+  </aside>
+
+  <main id="stage">
+    <div id="canvasWrap"></div>
+    <div id="overlay">
+      <div id="phaseBadge">–</div>
+      <div id="pctBadge">0%</div>
+    </div>
+    <div id="viewHint">左键拖动旋转 · 滚轮缩放 · 右键拖动平移 · 点击肌肉查看曲线</div>
+  </main>
+
+  <aside id="right">
+    <div id="detailEmpty" class="empty">
+      <h2>肌肉详情</h2>
+      <p>在三维视图中点击任意肌肉，或在左侧列表中选择，即可查看该肌肉在完整跑步周期中的指标变化曲线。</p>
+      <p class="note">所有曲线均为集合平均（mean ± SD），横轴为归一化步态周期 0–100%，0% = 右足触地。</p>
+    </div>
+    <div id="detail" class="hidden">
+      <h2 id="dName">–</h2>
+      <div class="dmeta" id="dMeta"></div>
+      <div id="charts"></div>
+    </div>
+  </aside>
+
+  <footer id="timeline">
+    <div class="tl-controls">
+      <button id="btnPlay" class="primary">▶ 播放</button>
+      <button id="btnStepBack" title="后退 1%">◀</button>
+      <button id="btnStepFwd" title="前进 1%">▶</button>
+      <select id="speedSel" title="播放速度（1× 为实时，周期约 0.72 s）">
+        <option value="0.05">0.05× 逐帧级</option>
+        <option value="0.1">0.1× 极慢</option>
+        <option value="0.25">0.25× 慢放</option>
+        <option value="0.5" selected>0.5×</option>
+        <option value="0.75">0.75×</option>
+        <option value="1">1× 实时</option>
+      </select>
+      <span class="tl-readout"><b id="tlPct">0.0</b>% <span id="tlTime">0.000 s</span></span>
+    </div>
+    <div class="tl-track" id="tlTrack">
+      <canvas id="tlCanvas" width="1200" height="46"></canvas>
+    </div>
+  </footer>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="data/run_data.js?v=2"></script>
+<script src="data/muscle_profiles.js?v=15"></script>
+<script src="data/upper_data.js?v=3"></script>
+<script src="app.js?v=37"></script>
+</body>
+</html>

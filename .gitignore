@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+*.log
+
+# Local environment / secrets
+.env
+.env.*
+*.pem
+*.key
+*.token
+.htpasswd
+
+# Python / local development
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# WorkBuddy / source data not needed for the published site
+.workbuddy/
+data/raw/
+data/processed/
+scripts/
+*.zip
