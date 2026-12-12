@@ -2,7 +2,8 @@
 
 交互式 3D 跑步运动解剖网页：基于真实跑步实验数据与 OpenSim 仿真结果，展示一个平地跑步周期中的骨骼位姿、肌肉路径和肌肉发力状态。
 
-- 在线访问：`https://<用户名>.github.io/running-anatomy-3d/`（仓库创建后替换用户名）
+- GitHub 仓库：<https://github.com/aoguAG/running-anatomy-3d>
+- 在线访问：<https://aoguag.github.io/running-anatomy-3d/>
 - 项目类型：纯前端静态网页，无构建步骤、无后端、无数据库、无登录
 - 当前数据：OSF `7qbxc` 的 `Sub_01`、`4ms`（平地，4 m/s）单个跑步周期
 
@@ -71,12 +72,12 @@ git init
 git add .
 git commit -m "Initial static site for running anatomy 3D"
 git branch -M main
-git remote add origin https://github.com/<用户名>/running-anatomy-3d.git
+git remote add origin https://github.com/aoguAG/running-anatomy-3d.git
 git push -u origin main
 ```
 
 3. GitHub 仓库页面 → Settings → Pages → Build and deployment：Source 选 `Deploy from a branch`，Branch 选 `main`，目录选 `/ (root)`，保存；
-4. 等待部署完成，访问 `https://<用户名>.github.io/running-anatomy-3d/`。
+4. 等待部署完成，访问 <https://aoguag.github.io/running-anatomy-3d/>。
 
 ## 持续更新流程
 
